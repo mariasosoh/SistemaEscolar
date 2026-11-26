@@ -54,6 +54,11 @@ async function NovoAluno() {
                         placeholder="Digite seu email"
                     />
                 </div>
+                <button onClick={Voltar}>
+                    function Voltar() {
+                        navegar('/Alunos')
+                    }
+                </button>
                 <button type="submit">Cadastrar</button>
             </form>
         </div>

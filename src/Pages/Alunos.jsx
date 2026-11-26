@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../supabaseClient'
+import { supabase } from './supabaseClient'
 import './Alunos.css'
 
 function Alunos() {
     const [alunos, setAlunos] = useState([])
     const [carregando, setCarregando] = useState(true)
+
+    const navegar = useNavigate()
+    async function NovoAlunoPage() {
+        navegar('/NovoAluno')
+    }
 
     useEffect(() => {
         async function buscarAlunos() {
@@ -24,7 +29,7 @@ function Alunos() {
 
         buscarAlunos()
     }, [])
-
+    
     return (
         <table>
             <tbody>
@@ -42,15 +47,17 @@ function Alunos() {
                             <td>{aluno.nome}</td>
                             <td>{aluno.email}</td>
                             <td>
-                                <button className="botao-acao">
-                                    Editar
-                                </button>
+                                <button className="botao-acao botao-editar"> Editar </button>
 
                                 <button className="botao-acao botao-excluir">
                                     Excluir
                                 </button>
+                                <button onClick={Voltar}>
+                                function Voltar() {
+                                    navegar(`/Alunos/`)
+                                }/</button>
                             </td>
-                        </tr>
+                        </tr>         
                     ))
                 )}
             </tbody>

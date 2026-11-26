@@ -47,6 +47,7 @@ return (
       <Route path="/" element={<Login />} />
       <Route path="/dashboard" element={ <Dashboard />} />
       <Route path="/alunos" element={ <Alunos />} />
+      <Route path="/editar-aluno/:id" element={ <EditarAluno />} />
       <Route path="/professores" element={ <Professores />} />
     </Routes>
   </BrowserRouter>

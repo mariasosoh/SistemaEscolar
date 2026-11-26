@@ -4,7 +4,7 @@ import { supabase } from "../supabase"
 import Paginalayout from "../Components/PaginaLayout"
 import './NovoAluno.css'
 
-function Aluno() {
+function EditarAluno() {
     const { id } = useParams()
     const navigate = useNavigate()
     const [nome, setNome] = useState("")
