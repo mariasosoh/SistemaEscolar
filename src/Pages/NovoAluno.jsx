@@ -3,12 +3,12 @@ import { supabase } from "../supabaseClient";
 import Paginalayout from "../Components/PaginaLayout";
 import './NovoAluno.css'
 
-function NovoAluno() {
+async function NovoAluno() {
 
     const [nome, setNome] = useState("");
     const [email, setEmail] = useState("");
 
-    function CadastrarAluno(e) {
+  async function CadastrarAluno(e) {
         e.preventDefault();
         if (nome === "" || email === "") {
             alert("Por favor, preencha todos os campos.");
@@ -16,6 +16,20 @@ function NovoAluno() {
         }
         alert("Formulário preenchido com sucesso!")
     }
+      const { data, error } = await supabase 
+      .from('alunos')            
+      .insert({                
+        nome: nome,                
+        email: email            
+        })
+
+      if (error) {            
+        alert('Erro ao cadastrar aluno: ' + error.message)        
+      } else {            
+        alert('Aluno cadastrado com sucesso!')
+        setNome('')            
+        setEmail('')
+      }
 
     return (
         <Paginalayout>
