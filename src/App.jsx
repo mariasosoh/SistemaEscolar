@@ -6,7 +6,7 @@ import Alunos from './pages/Alunos'
 import Professores from './pages/Professores'
 import RotaProtegida from './Components/RotaProtegida'
 import Login from './pages/Login'
-import EditarAlunos from 'EditarAlunos'
+import EditarAlunos from './Pages/EditarAlunos'
 
 function App() {
   

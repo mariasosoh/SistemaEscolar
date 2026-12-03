@@ -36,6 +36,11 @@ function Alunos() {
                 alert ("Confirmar")
                 return
             }
+        const { error } = await supabase
+            .from('alunos')
+            .delete()
+            .eq('id', id)
+            
         if (error) {
             alert('Erro ao excluir aluno: ' + error.message)
         } else {
