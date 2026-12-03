@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 import Paginalayout from "../Components/PaginaLayout";
 import './NovoAluno.css'
 
 async function NovoAluno() {
+    const navegar = useNavigate();
 
     const [nome, setNome] = useState("");
     const [email, setEmail] = useState("");
@@ -33,8 +35,9 @@ async function NovoAluno() {
 
     return (
         <Paginalayout>
-            <div className="pagina-novo-aluno">
+            <div>
                 <h1>Novo Aluno</h1>
+                    <button type="button" onClick={() => navegar('/alunos')}>Voltar</button>
                 <form onSubmit={CadastrarAluno}>
                     <div className="campo-formulario">
                         <label>Nome completo</label>
@@ -54,11 +57,6 @@ async function NovoAluno() {
                         placeholder="Digite seu email"
                     />
                 </div>
-                <button onClick={Voltar}>
-                    function Voltar() {
-                        navegar('/Alunos')
-                    }
-                </button>
                 <button type="submit">Cadastrar</button>
             </form>
         </div>

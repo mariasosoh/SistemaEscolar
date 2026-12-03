@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from './supabaseClient'
 import './Alunos.css'
 
@@ -40,7 +41,7 @@ function Alunos() {
             .from('alunos')
             .delete()
             .eq('id', id)
-            
+
         if (error) {
             alert('Erro ao excluir aluno: ' + error.message)
         } else {
