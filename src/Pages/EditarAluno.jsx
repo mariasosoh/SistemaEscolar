@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { useParams, useNavigate} from "react-router-dom"
 import { supabase } from "../supabase"
 import Paginalayout from "../Components/PaginaLayout"
-import './EditarAlunos.css'
+import './EditarAluno.css'
 
 function EditarAluno() {
     const { id } = useParams()
