@@ -10,7 +10,7 @@ function Alunos() {
     async function NovoAlunoPage() {
         navegar('/NovoAluno')
     }
-
+    
     useEffect(() => {
         async function buscarAlunos() {
             const { data, error } = await supabase
@@ -29,7 +29,21 @@ function Alunos() {
 
         buscarAlunos()
     }, [])
-    
+
+    async function ExcluirAluno(id) {
+        const confirmar = window.confirm('Tem certeza que deseja excluir este aluno?')
+            if (!confirmar) {
+                alert ("Confirmar")
+                return
+            }
+        if (error) {
+            alert('Erro ao excluir aluno: ' + error.message)
+        } else {
+            alert('Aluno excluído com sucesso!')
+            setAlunos (alunos.filter(aluno => aluno.id !== id))
+        }
+    }
+
     return (
         <table>
             <tbody>
@@ -56,6 +70,8 @@ function Alunos() {
                                 function Voltar() {
                                     navegar(`/Alunos/`)
                                 }/</button>
+
+                                <button onClick={ () => ExcluirAluno (aluno.id)}></button>
                             </td>
                         </tr>         
                     ))
