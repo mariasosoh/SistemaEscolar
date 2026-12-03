@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../supabase";
 import Paginalayout from "../Components/PaginaLayout";
-/*import './NovoAluno.css'*/
+import './NovoAlunos.css'
 
 async function NovoAluno() {
     const navegar = useNavigate();
