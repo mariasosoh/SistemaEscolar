@@ -79,4 +79,4 @@ return (
 
 }
 
-export default EditarAlunos
+export default EditarAluno
